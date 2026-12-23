@@ -40,7 +40,7 @@ We seek a row generator $`G`$ with forward and backward rates $`p_j,q_j`$ such t
 
 ```math
 p_j(R_+-1)+q_j(R_--1)=-d+i\omega .
-\tag{4}
+\qquad (4)
 ```
 
 Here is a uniform invertibility and sign check. Write $`A=(p_j+q_j)\theta^2/2`$ and $`D=(p_j-q_j)\theta/\omega`$. The two complex coefficients of $`A,D`$ are

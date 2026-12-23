@@ -13,7 +13,7 @@ T=-\mathrm{diag}(\lambda),\quad M_{ij}=\lambda_i w_j,
 \quad Q=T+M,\quad \pi_i\propto w_i/\lambda_i .
 ```
 
-In stationarity the flow from $`i`$ to $`j`$ is proportional to $`w_iw_j`$. Detailed balance gives zero cost. The gap density is exactly $`\sum_i w_i\lambda_i e^{-\lambda_i t}`$. Component probabilities at a typical click and a typical time differ.
+In stationarity the flow from $`i`$ to $`j`$ is proportional to $`w_{i} w_{j}`$. Detailed balance gives zero cost. The gap density is exactly $`\sum_i w_i\lambda_i e^{-\lambda_i t}`$. Component probabilities at a typical click and a typical time differ.
 
 ## The distance to one exponential
 
@@ -29,7 +29,7 @@ We claim
 ```math
 d_{\mathrm{TV}}(f_\eta,g)
 =\frac{\eta}{\pi b_0}+O(B^{-2})=D_\eta+O(B^{-2}).
-\tag{5}
+\qquad (5)
 ```
 
 In the Fourier series of $`|\cos x|`$ the constant term is $`2/\pi`$ and the remaining terms are cosines of $`2nx`$ with coefficients of order $`n^{-2}`$. This follows by integrating separately on the two smooth pieces of one period. Against $`e^{-b_0t}`$ the integral of each such cosine is
@@ -56,7 +56,7 @@ We compare the integrated absolute errors in two steps.
 ```math
 B\int_0^\infty
 \big(|u_B+cg/B|-|u_B|\big)\,dt\longrightarrow0 .
-\tag{6}
+\qquad (6)
 ```
 
 Replacing $`u_B`$ by $`v_B=h(t)\cos(\omega t+\phi)`$ costs $`O(B^{-1})`$ in (6). Away from $`|v_B|\le cg/B`$ the scaled integrand equals $`cg\,\mathrm{sgn}(v_B)`$, whose integral tends to zero by periodic averaging. On a fixed compact time interval, $`g/h`$ is bounded. The exceptional set occupies at most a constant times $`1/B`$ in measure, by counting periods and the width around each cosine zero. The residual there is bounded by $`2cg`$, which also controls the tail uniformly. This proves (6).

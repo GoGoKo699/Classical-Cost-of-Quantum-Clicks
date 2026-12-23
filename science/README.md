@@ -27,7 +27,7 @@ A count is reachable from every state, so on some common finite time interval th
 
 ## Cost and error
 
-With flow $`A_{ij}=\pi_iQ_{ij}`$ for distinct states, use natural logarithms and define
+With flow $`A_{ij}=\pi_{i} Q_{ij}`$ for distinct states, use natural logarithms and define
 
 ```math
 \sigma=\sum_{i\lt j}(A_{ij}-A_{ji})

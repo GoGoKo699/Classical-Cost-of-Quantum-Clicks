@@ -10,7 +10,7 @@ Let $`F(s)=\int_0^\infty e^{-st}p(t)\,dt`$ be the transform of one stationary cl
 
 ```math
 |\mathrm{Im}\,s|\,|F'(s)|\le 2+\sqrt{2S}.
-\tag{1}
+\qquad (1)
 ```
 
 To see why a derivative appears, imagine stopping at an ordinary time inside a gap of duration $`t`$. The chance of sampling that gap grows in proportion to $`t`$. The transform of its duration therefore contains the extra factor of time in $`-F'(s)`$. Its past and future parts can be studied separately.
@@ -28,7 +28,7 @@ The entries of $`h`$ are next-click transforms from the individual states. Rever
 ```math
 F(s)=\frac{\langle \ell,h\rangle_\pi}{\nu},
 \qquad -F'(s)=\frac{\langle k,h\rangle_\pi}{\nu}.
-\tag{2}
+\qquad (2)
 ```
 
 This follows by differentiating the resolvent, including on the imaginary axis by exponential decay.
@@ -85,7 +85,7 @@ Very short gaps receive little weight. At later times the sign resolves successi
 ```math
 |\mathbb E_p W_m|\le
 \frac{\pi m}{2B}(2+\sqrt{2S}).
-\tag{3}
+\qquad (3)
 ```
 
 Indeed the square wave has only odd cosine harmonics, with coefficient $`4(-1)^j/[\pi(2j+1)]`$ at $`n=2j+1`$. Multiplication by the cutoff replaces the transform by $`F(inB)-F(m+inB)`$. Integrating (1) horizontally bounds this difference by $`m(2+\sqrt{2S})/(nB)`$. Sum using $`\sum_{n\ \mathrm{odd},\,n>0}n^{-2}=\pi^2/8`$. To justify the step, use the Fejér means first. They are bounded by one, converge away from the countable discontinuity set and only decrease coefficient magnitudes. The gap has a density.
