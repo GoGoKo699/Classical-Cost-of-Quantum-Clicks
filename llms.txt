@@ -1,0 +1,19 @@
+# Classical Cost of Quantum Clicks
+
+> One stationary gap distribution forces a quadratic entropy cost on a finite classical Markov chain with even states, despite time symmetry of the full monitored-qubit record.
+
+## Scientific questions
+
+- [Start with the result](README.md) for the physical question, error threshold and finite example.
+- [The theorem](science/README.md) defines the classical comparison, total variation on one Palm gap, and the quantifiers for fixed efficiency and error.
+- [The source](science/qubit.md) derives the law from a projector jump and independent thinning. The ideal frequency B and the imperfect-detection pole frequency differ.
+- [Converse](science/bound.md) gives the state-count independent transform bound, its Fourier score and a finite-frequency inequality. No independence of classical gaps is required.
+- [Achievability](science/ring.md) constructs both directed rates, normalizes the no-click dynamics and bounds entropy. Exactness applies to fixed imperfect efficiency for sufficiently large B.
+- [Critical point](science/threshold.md) treats equality with a reversible two-rate model.
+- [Parity and interpretation](science/reversal.md) constructs the hidden layer exchange. Preserve ordinary versus parity reversal, the ideal-detector exception, and the difference between a simulator cost and the heat produced by equipment.
+
+## Study and reproduction
+
+- [Reading guide](learning/README.md) connects the entropy-production review to the result. Follow the [milestone map](learning/MILESTONES.md) for study.
+- [Earlier results](references/RELATED_WORK.md) and [bibliography](references/references.bib) distinguish the monitoring input, flow inequality, spectral results and simulation problem.
+- [Reproduction guide](verification/README.md) describes [the numerical checks](verification/verify.py). Use the proofs for asymptotic claims and the checks for the stated finite calculations.
