@@ -4,7 +4,7 @@ from math import ceil, pi
 import numpy as np
 from numpy.testing import assert_allclose
 from scipy.linalg import expm
-from scipy.sparse import coo_matrix, eye
+from scipy.sparse import block_diag, coo_matrix, eye
 from scipy.sparse.linalg import spsolve
 
 
@@ -180,8 +180,8 @@ def parity_check():
     print("Layer exchange under time reversal passed")
 
 
-def ring_check(B, eta):
-    a, b, omega, C, z0 = modes(B, eta)
+def ring_block(B, a, b, omega, C, z0):
+    """Build the positive ring, allowing subnormalized initial weight."""
     d = b-a
     N = 2*ceil(2*pi*omega/d)
     j = np.arange(N)
@@ -202,7 +202,6 @@ def ring_check(B, eta):
     alpha = C*w*H
     r = (1+z.real)/H
     require(min(x.min() for x in (p, q, H, alpha, r)) > 0, "ring positivity")
-    close(alpha.sum(), 1)
     forward = p*np.roll(H, -1)/H
     backward = q*np.roll(H, 1)/H
     rows = np.tile(j, 3)
@@ -210,6 +209,13 @@ def ring_check(B, eta):
     T = coo_matrix((np.r_[forward, backward, -p-q-a], (rows, cols)),
                    shape=(N, N)).tocsc()
     close(T @ np.ones(N), -r, 1e-7)
+    return T, alpha, r, forward, backward
+
+
+def ring_check(B, eta):
+    T, alpha, r, forward, backward = ring_block(B, *modes(B, eta))
+    N = len(r)
+    close(alpha.sum(), 1)
     # Occupations integrate the silent process up to the next mark.
     mu = spsolve(-T.T, alpha)
     require(mu.min() > 0, "nonpositive expected occupations")
@@ -293,6 +299,90 @@ def boundary_check(B, eta):
           f"{fine[1]:.7f}   {discrepancy:.2e}")
 
 
+def discounted_check():
+    """Test the two weighted bounds against a directional marked chain."""
+    Q = np.array([[-8., 7, 1], [2, -7, 5], [9, 1, -10]])
+    pi0 = stationary(Q)
+
+    def adj(X):
+        return X.T*pi0[None, :]/pi0[:, None]
+
+    for scale in (1., 1e-2, 1e-5):
+        M = scale*np.array([[.2, 7, 0], [0, 0, 5], [9, 0, 1.1]])
+        T, r = Q-M, M.sum(axis=1)
+        nu = pi0 @ r
+        alpha = pi0 @ M / nu
+        S = aggregate_cost(pi0[:, None]*Q/nu)
+        for m, w in ((.1, 2.), (1., 32.), (3., 80.)):
+            s = m+1j*w
+            D = np.eye(3)
+            H = np.linalg.solve(m*D-T, r)
+            K = np.linalg.solve(m*D-adj(T), adj(M).sum(axis=1))
+            h = np.linalg.solve(s*D-T, r)
+            k = np.linalg.solve(s.conjugate()*D-adj(T), adj(M).sum(axis=1))
+            R = alpha @ H
+            close(K @ (pi0*r), nu*R)
+            delta = 1/np.log(np.e/R)
+            flow = pi0[:, None]*Q
+            for A, v, X, Y in ((flow, h, H, K), (flow.T, k, K, H)):
+                jump = abs(v[:, None]-v)**2
+                for power in (delta, 1.):
+                    energy = (A*Y[:, None]*jump/(X[:, None]+X)**(1-power)).sum()
+                    require(power*energy <= 4*nu*R*(1+1e-10), "weighted energy")
+            slope = w*abs(alpha @ np.linalg.solve(s*D-T, h))
+            bound = 2*R+4*np.e*R/delta+2*np.sqrt(S*R)
+            require(slope <= bound, "discounted derivative")
+    print("Discounted forward and reverse energy checks passed")
+
+
+def rare_check(B, exponent):
+    eta = B**(-exponent)
+    a, b, omega, C, z0 = modes(B, eta)
+    gamma = 0.25
+    Cf = C*(1-0.001/B)
+    Tf, af, rf, forward, backward = ring_block(B, gamma, b, omega, Cf, C*z0/Cf)
+    mass, value = C/a-Cf/gamma, C-Cf
+    aD = value/(2*a)
+    aA = mass-aD
+    rA = value/(2*aA)
+    Ts = np.array([[-gamma, gamma-rA], [0., -a]])
+    T = block_diag((Ts, Tf), format="csc")
+    r, alpha = np.r_[rA, a, rf], np.r_[aA, aD, af]
+    N = len(alpha)
+    require(min(r.min(), alpha.min(), gamma-rA) > 0, "rare simulator positivity")
+    close(alpha.sum(), 1)
+    close(T @ np.ones(N), -r, 1e-7)
+    mu = spsolve(-T.T.tocsc(), alpha)
+    require(mu.min() > 0, "rare occupation positivity")
+    close(mu @ r, 1, 1e-7)
+    close(eta*mu.sum(), 1, 1e-7)
+    close(mu @ T + (mu @ r)*alpha, 0, 1e-7)
+    # Sum all reset flows first, then combine them with the silent edges.
+    v = mu*r
+    S = (v*alpha.sum()-alpha*v.sum()) @ np.log(v/alpha)
+    x, y = v[0]*aD, v[1]*aA
+    S += pair_cost(x+mu[0]*(gamma-rA), y)-pair_cost(x, y)
+    x = v[2:]*np.roll(af, -1)
+    y = np.roll(v[2:], -1)*af
+    f = mu[2:]*forward
+    g = np.roll(mu[2:]*backward, -1)
+    S += (pair_cost(f+x, g+y)-pair_cost(x, y)).sum()
+    require(S > 0, "positive total cost")
+    if N < 1400:
+        flow = mu[:, None]*(T.toarray()+np.outer(r, alpha))
+        close(aggregate_cost(flow), S, 1e-7)
+
+    # The reference starts from the physical generator on four matrix units.
+    A, start, rate = no_click(B, eta)
+    errors = []
+    for s in (0., 1., 1+1j*B, 2+3j*B):
+        physical = rate @ np.linalg.solve(s*np.eye(4)-A, start)
+        model = alpha @ spsolve(s*eye(N, format="csc")-T, r)
+        errors.append(abs(model/physical-1))
+    require(max(errors) < 2e-7, "relative error in rare transform")
+    print(f"{B:3}   {exponent:3}   {N:5}   {S:10.5f}   {S/(eta*B**2):9.5f}   {max(errors):.2e}")
+
+
 if __name__ == "__main__":
     quantum_checks()
     witness_check()
@@ -306,4 +396,9 @@ if __name__ == "__main__":
     for efficiency in [.5, 1.]:
         for frequency in [64, 128]:
             boundary_check(frequency, efficiency)
+    discounted_check()
+    print("\n  B     exp       N            S   S/(eta B^2)   relative error")
+    for frequency in (24, 64, 128):
+        for exponent in (1, 2, 3):
+            rare_check(frequency, exponent)
     print("\nAll finite checks passed.")

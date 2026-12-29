@@ -114,6 +114,8 @@ Read [the score limit](../science/bound.md#a-bounded-timing-score) and [the theo
 
 Apply M17 with frequency 64, half efficiency and gap error 0.05. Recover the positive entropy bound from the population score. Distinguish a numerical evaluation of an expectation from a confidence interval for one correlated time series.
 
+When efficiency falls, combine M13–M17 with a second exponential cutoff. Explain how the forward and reverse weights cancel in the balanced-flow estimate and why the observed short-gap mass enters the bound. See [the discounted proof](../science/rare-clicks.md).
+
 Read [the finite-frequency certificate](../science/bound.md#a-finite-frequency-certificate) and [its numerical evaluation](../verification/README.md#a-finite-example).
 
 ### M19 · How can an oscillator have a positive output?
@@ -137,6 +139,8 @@ Read [the normalization and reset](../science/ring.md#turn-the-output-into-a-gap
 ### M22 · How much entropy does the ring produce?
 
 Combine M02, M20 and M21. Cancel stationary log weights only after summing flows. Neighbor rates grow quadratically with bounded ratios. The many other edges have small total rate and logarithmic ratios. Explain why the cost matches M17 in order despite the growing state count.
+
+Use M18 to ask what changes when short gaps become rare. Separate the two slow states from the ring, combine their reset distributions and explain why the slow edge must be charged through its net current. See [the split simulator](../science/rare-simulator.md).
 
 Read [the entropy budget](../science/ring.md#account-for-entropy).
 
@@ -178,12 +182,12 @@ Read Seifert §II, Eq. (6), and [the two-layer construction](../science/reversal
 
 ### M29 · Which calculations test the argument independently?
 
-Use M18, M22, M27 and M28 to connect the examples to their checks. Compare direct density-matrix evolution with residues and compare combined edge flows with the separate-channel estimate. Explain what the finite rings and quadrature can establish about particular parameters.
+Use M18, M22, M27 and M28 to connect the examples to their checks. Compare direct density-matrix evolution with residues and compare combined edge flows with the separate-channel estimate. Explain what the finite rings and quadrature can establish about particular parameters. Use the [three efficiency sequences](../verification/README.md#rare-detections) to compare growth, a bounded cost and decay.
 
 Read [the verification guide](../verification/README.md#what-each-check-tests) and [the computations](../verification/verify.py).
 
 ### M30 · What does a reversible record certify?
 
-Bring M11, M17, M22–M23 and M25–M29 together. Give the cost on both sides of the error threshold and at equality. Explain how a record with no visible time arrow constrains a particular class of hidden dynamics, why the state count can grow freely, and why the result leaves detector heat and the optimal quadratic prefactor open.
+Bring M11, M17, M22–M23 and M25–M29 together. Give the cost on both sides of the fixed-efficiency error threshold and at equality. Then use M18 and M22 to explain how the [inverse-square efficiency scale](../science/rare-clicks.md#joint-limit) separates divergent from vanishing cost under exact simulation. Explain how a record with no visible time arrow constrains a particular class of hidden dynamics, why the state count can grow freely, and why the result leaves detector heat and the optimal quadratic prefactor open.
 
 Read [the complete theorem](../science/README.md#main-theorem), [the physical scope](../science/reversal.md#even-states) and [the literature comparison](../references/RELATED_WORK.md).

@@ -35,6 +35,20 @@ At each click the mixture draws a new rate. It selects the fast rate 2B with pro
 - **Entropy accounting.** Sum the product-form reset flows analytically, then replace each neighboring pair's contribution by the cost of its combined reset and silent flows. Check the resulting cost against the cost with channels kept separate. For the smallest ring, also form the full transition matrix and sum over all unordered pairs.
 - **Threshold.** Compute half the integrated absolute difference of densities at two mesh sizes, adding panel boundaries near sign changes. The comparison includes both perfect and imperfect detection.
 
+## Rare detections
+
+The same command checks the [discounted inequality](../science/rare-clicks.md) for a three-state chain with directional marks and self-clicks. It varies the marked rates by factors 1, 0.01 and 0.00001. Both orientations of the weighted gradient estimate are checked at three complex arguments, with the fractional exponent used for interpolation and at exponent two.
+
+It then builds the [exact simulator](../science/rare-simulator.md) at frequencies 24, 64 and 128 for inverse powers one, two and three. It checks positivity, normalization, occupation, the mean and the transform at arguments 0, 1, 1 + iB and 2 + 3iB. The reference comes directly from the four quantum matrix units. The maximum relative discrepancy must stay below 2e-7. At frequency 24 the entropy sum over the full matrix independently checks the sparse decomposition on all three examples.
+
+| Frequency | Cost at 1/B | Cost at 1/B² | Cost at 1/B³ |
+| --- | ---: | ---: | ---: |
+| 24 | 1510.918 | 68.006 | 2.844 |
+| 64 | 4212.991 | 67.857 | 1.061 |
+| 128 | 8548.684 | 67.823 | 0.530 |
+
+These are nats per click for the constructed model. They illustrate the three scaling regimes. The coefficient of the optimal cost remains undetermined.
+
 ## Precision and limits
 
 The default absolute tolerance is 2e-10 with no relative tolerance. Ring transforms and local eigenvector equations use 1e-8. Checks affected by cancellation of large rates or accumulated occupation errors allow 1e-7. The program uses positive rates and weights throughout the exact ring tests.

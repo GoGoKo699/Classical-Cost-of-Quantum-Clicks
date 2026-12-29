@@ -65,6 +65,10 @@ Here and below the scalar $`\pi`$ in numerical constants is the circle constant.
 
 The constants need not be uniform as efficiency or error approaches an endpoint. The threshold locates the change in order. The optimal quadratic prefactor remains open.
 
+## Decreasing efficiency
+
+The [joint-limit theorem](rare-clicks.md#joint-limit) identifies what happens when the detector becomes less efficient as the drive increases. For $`\eta\to0`$ with $`\log(1/\eta)=o(B)`$ and each fixed $`0\le\xi\lt 2/\pi`$, the cost at gap error $`\xi\eta`$ has order $`\eta B^2`$. The exact full record has this same cost order. This includes the change from diverging to vanishing entropy per click at inverse-square efficiency. The coefficient $`2/\pi`$ is the limit of $`D_\eta/\eta`$. No uniform estimate at equality is used.
+
 ## Proof route
 
 1. [The observed gap](qubit.md) has a smooth exponential envelope and an oscillation of nonvanishing integrated weight.
@@ -72,5 +76,7 @@ The constants need not be uniform as efficiency or error approaches an endpoint.
 3. [A bidirectional ring](ring.md) realizes the exact imperfect-detector renewal law with linear state count and quadratic cost. A coupling handles positive error at perfect detection.
 4. [The boundary argument](threshold.md) shows why a single exponential suffices above the threshold and why a second rate suffices at equality.
 5. [Reversing hidden states](reversal.md) explains the scope of the physical interpretation. Permitting a hidden variable that changes sign under reversal changes the conclusion.
+
+6. [Discounted conditional transforms](rare-clicks.md) localize the cost to short gaps. A [slow pair of states and a fast ring](rare-simulator.md) attain the matching order as efficiency decreases.
 
 [Reproduce the finite examples](../verification/README.md) · [Study the argument](../learning/README.md)
