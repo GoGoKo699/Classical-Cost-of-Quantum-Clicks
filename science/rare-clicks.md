@@ -23,7 +23,7 @@ Write $`F`$ for the gap transform of a classical rival, $`s=m+i\omega`$ with $`m
 ```math
 |\omega F'(s)|
 \le 2R+4eR\log(e/R)+2\sqrt{S R}.
-\tag{7}
+\qquad (7)
 ```
 
 Here $`e`$ is the base of the natural logarithm and $`0\lt R\le1`$. The transform mass $`R`$ discounts long gaps. The constant term in the [global estimate](bound.md#a-bound-with-no-state-count-parameter) stays of order one even when almost no short gaps occur.
@@ -53,7 +53,7 @@ Write $`A_{ij}=\pi_i Q_{ij}`$ off the diagonal. Fix $`0\lt\delta\le1`$, set $`p=
 \sum_{i\ne j} A_{ij} K_i
 \frac{|h_j-h_i|^2}{X_{ij}^{1-\delta}}
 \le \frac{4\nu R}{\delta}.
-\tag{8}
+\qquad (8)
 ```
 
 Replacing the weight $`K_i`$ by one replaces $`R`$ by one on the right. Both statements hold also with the two time directions exchanged and flows transposed.
