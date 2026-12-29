@@ -42,6 +42,12 @@ W(t)=(1-e^{-t})\,\mathrm{sgn}(\cos 64t).
 
 The [numerical example](../verification/README.md#a-finite-example) gives a mean score of about 0.242318. Since the score lies between minus one and one, a total variation error of 0.05 changes its mean by at most 0.10. The remaining signal forces at least about 7.21 nats per click through the [finite-frequency inequality](../science/bound.md#a-finite-frequency-certificate). This calculation uses a population mean. Estimating it from dependent observations would require a sampling analysis.
 
+## When a fast oscillator can spend most of its time idle
+
+Imagine doubling the frequency while quartering the efficiency. A fast classical clock running continuously through all the missed jumps would be costly. But the measurement only asks for the time to the next **registered** click. On most intervals the [two slow states](../science/rare-simulator.md#the-slow-block) suffice. Only a fraction proportional to efficiency visits the fast ring. Halving that fraction twice offsets the fourfold cost of faster motion.
+
+Why can another model not save even more? Start with the conditional waiting times in Seifert §V, then forget the transition identities. The [discounted transform](../science/rare-clicks.md#localizing-the-transform-bound) weights a gap by how short it is. Its derivative samples both the past and the future around an ordinary time. Each direction supplies a weight for the other's differences across hidden transitions. The [resulting score](../science/rare-clicks.md#detecting-the-small-oscillatory-signal) bounds the cost of reproducing the small oscillatory signal without knowing the hidden state count.
+
 ## What the proofs add
 
 The [first eleven milestones](MILESTONES.md#background-and-preliminaries) assemble the source and the simulator. The [remaining nineteen](MILESTONES.md#narrative-and-innovation) explain why two calculations give the same error threshold. At fixed efficiency $`\eta`$, the threshold is $`2\eta/[\pi(1+\eta)]`$, about 0.2122 when half the jumps are detected.

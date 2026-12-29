@@ -1,6 +1,6 @@
 # Classical Cost of Quantum Clicks
 
-> One stationary gap distribution forces a quadratic entropy cost on a finite classical Markov chain with even states, despite time symmetry of the full monitored-qubit record.
+> At fixed imperfect efficiency, exact simulation of a monitored qubit by a finite Markov chain with even states costs order B² per click. If efficiency η decreases polynomially, this becomes order ηB².
 
 ## Scientific questions
 
@@ -9,6 +9,7 @@
 - [The source](science/qubit.md) derives the law from a projector jump and independent thinning. The ideal frequency B and the imperfect-detection pole frequency differ.
 - [Converse](science/bound.md) gives the state-count independent transform bound, its Fourier score and a finite-frequency inequality. No independence of classical gaps is required.
 - [Achievability](science/ring.md) constructs both directed rates, normalizes the no-click dynamics and bounds entropy. Exactness applies to fixed imperfect efficiency for sufficiently large B.
+- [Rare detections](science/rare-clicks.md) proves the discounted slope inequality, the shrinking error regime and the inverse-square efficiency crossover. [Exact rare-event simulator](science/rare-simulator.md) separates two slow states from the fast ring and charges total state entropy per registered click.
 - [Critical point](science/threshold.md) treats equality with a reversible two-rate model.
 - [Parity and interpretation](science/reversal.md) constructs the hidden layer exchange. Preserve ordinary versus parity reversal, the ideal-detector exception, and the difference between a simulator cost and the heat produced by equipment.
 

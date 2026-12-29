@@ -104,6 +104,8 @@ On neighbor pairs the silent rates after scaling are still of order $`B^2`$ in b
 
 The click intensity is $`\eta`$ by the reproduced mean gap. We obtain $`S=O_\eta(B^2)`$ with $`O_\eta(B)`$ states and peak total rate $`O_\eta(B^2)`$. These bounds count states and rates, with real-valued parameters specified exactly. No bound on digital precision is assumed.
 
+The [rare-detection simulator](rare-simulator.md#the-fast-block) uses the same positive rate equations for a subdensity, reserving long waits for two additional states. This avoids running the ring for the whole time between widely separated registered jumps.
+
 ## Perfect detection
 
 For fixed positive error and $`\eta=1`$, choose a fixed auxiliary efficiency $`\eta'\lt1`$ with $`1-\eta'\le\varepsilon`$. Couple the ideal first gap and its geometric sum using the same first jump. They agree whenever that jump is detected, giving the stated TV guarantee. Apply the construction at $`\eta'`$.

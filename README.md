@@ -4,7 +4,19 @@
 
 Yes. A continuously monitored qubit produces exactly such a record. Even an equilibrium model can reproduce the mean and variance of its waiting times. Reproducing the fine oscillations in the **distribution** of those times can cost arbitrarily much entropy per click.
 
-## The dividing line
+## What changes when clicks become rare?
+
+Let the ideal oscillation frequency $`B`$ grow and the detector efficiency $`\eta`$ fall. For any power-law decrease, the minimum entropy production per registered click for **exact classical simulation** scales as $`\Theta(\eta B^2)`$.
+
+| Efficiency | Cost per registered click |
+| --- | --- |
+| $`1/B`$ | Grows linearly in the frequency |
+| $`1/B^2`$ | Stays bounded above and away from zero |
+| $`1/B^3`$ | Vanishes as the inverse frequency |
+
+Most gaps are long. The [exact simulator](science/rare-simulator.md) spends most of its time in two slow states and runs a fast ring on only a small fraction of gaps. The [matching lower bound](science/rare-clicks.md) discounts long gaps and shows that no finite Markov simulator can save another order by concentrating its motion into even rarer intervals. The result also holds for gap errors bounded by a fixed multiple of efficiency smaller than $`2/\pi`$.
+
+## The dividing line at fixed efficiency
 
 Measure time in units of the mean gap at perfect detection. Let $`B`$ be the ideal oscillation frequency in these units and $`\eta`$ the probability of recording each jump. Compare the distribution of one gap between consecutive registered clicks in total variation. The critical error is
 
@@ -38,7 +50,7 @@ A bidirectional ring with adjusted transition rates attains the quadratic order.
 | What assumptions and limits enter the theorem? | [Statement and comparison model](science/README.md) |
 | What survives missed detections? | [The qubit waiting law](science/qubit.md) |
 | How can one gap statistic certify a cost? | [Transform bound and timing score](science/bound.md) |
-| How do positive rates reproduce the fringes? | [Exact ring construction](science/ring.md) |
+| How do positive rates reproduce the fringes? | [Exact ring construction](science/ring.md) · [Rare detections](science/rare-clicks.md) |
 | Why does equality allow zero cost? | [Two-rate equilibrium model](science/threshold.md) |
 | How does this fit earlier work? | [Related research](references/RELATED_WORK.md) |
 | Where should I begin studying? | [Reading guide](learning/README.md) · [30 milestones](learning/MILESTONES.md) |

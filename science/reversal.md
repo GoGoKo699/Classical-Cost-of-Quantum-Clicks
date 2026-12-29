@@ -2,7 +2,7 @@
 
 [Theorem](README.md) · [Classical bound](bound.md) · [Related work](../references/RELATED_WORK.md)
 
-The observed stationary qubit clicks are reversible. Yet an ordinary finite Markov model reproducing their gap law must produce large entropy per click below the error threshold. These statements concern different levels of description.
+The observed stationary qubit clicks are reversible. Yet at fixed efficiency below one, an ordinary finite Markov model reproducing their gap law must produce large entropy per click at high frequency. [Decreasing efficiency](rare-clicks.md) can instead make this cost vanish. These statements concern different levels of description.
 
 ## Even states
 

@@ -72,6 +72,8 @@ The reversed chain has the same entropy production, so the same estimate holds f
 
 **Why use the full generator?** In a symmetric three-state ring with unit rates both ways, mark only clockwise jumps. The underlying chain has zero cost and the gap is exponential of rate one. The silent off-diagonal transitions all run counterclockwise. Computing entropy from those transitions alone would charge a one-way current that is absent from the actual generator.
 
+For [rare registered jumps](rare-clicks.md#localizing-the-transform-bound) the mass of short gaps can vanish. Weighting the estimates in each direction by the conditional transform in the opposite direction then gives a stronger inequality.
+
 ## A bounded timing score
 
 For a positive cutoff rate $`m`$, assign a gap the score
