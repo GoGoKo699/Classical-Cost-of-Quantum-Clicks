@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: 'eb4a2e8b6a2929ad276b3914aa8d444e23c9acc7'
+      CAPTURE_REVISION: 'aa7732f9c45cebe74920b97c4ce16ec920231bd0'
       PROOF_PAGE: 'science/rare-clicks.md'
     steps:
       - name: Check out validation helper source
