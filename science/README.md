@@ -80,3 +80,7 @@ The [joint-limit theorem](rare-clicks.md#joint-limit) identifies what happens wh
 6. [Discounted conditional transforms](rare-clicks.md) localize the cost to short gaps. A [slow pair of states and a fast ring](rare-simulator.md) attain the matching order as efficiency decreases.
 
 [Reproduce the finite examples](../verification/README.md) · [Study the argument](../learning/README.md)
+
+## When a digital clock hides the entropy cost
+
+For a clock that rounds each gap down to multiples of c/B, the threshold for a quadratic simulation cost depends on whether c is commensurate with a cycle. Half-period bins can erase the entire leading cost. [Proof](clock-bins.md) · [Calculation](../verification/check_clock_bins.py)

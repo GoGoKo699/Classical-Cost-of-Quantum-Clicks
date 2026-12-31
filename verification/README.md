@@ -56,3 +56,26 @@ The default absolute tolerance is 2e-10 with no relative tolerance. Ring transfo
 The total variation calculation uses 12-point Gauss–Legendre quadrature with at least 24 and 48 panels per period. An exponential envelope bounds the discarded tail by 1e-11. The two estimates must agree within 5e-8, and the mixture must clear the threshold by more than twenty times the sum of the mesh discrepancy and tail bound. The mesh discrepancy is an empirical stability test.
 
 These are floating-point checks at selected parameters. The proofs establish the large-frequency conclusions. The finite lower bound does not estimate the optimal prefactor, and the examples make no inference about the power used by an actual detector.
+
+## clock-bins
+
+[Proof](../science/clock-bins.md) · [Script](check_clock_bins.py)
+
+Detection efficiency one half. Each waiting time is rounded independently after a reset. The pole polynomial comes from the exact qubit transform. Evaluate the three residues, integrate each exponential over each bin, then sum absolute mass differences from a rate-eta exponential. At B=3000, 0.001 allows a few inverse-frequency corrections. Normalization and positivity separately bound numerical concerns. This is a finite benchmark.
+
+Run with Python 3.11 or later and NumPy at the repository root, keeping assertions enabled.
+
+```bash
+python3 verification/check_clock_bins.py
+```
+
+Expected output follows.
+
+```text
+bin phase 3.141593 distance 3.242e-05 limit 0.0
+bin phase 2.094395 distance 0.18377628 limit 0.1837763
+bin phase 1.570796 distance 0.21220658 limit 0.21220659
+bin phase 4.442883 distance 0.0760097 limit 0.07600981
+```
+
+Tests one finite B and four phases, excluding the threshold equality assertion. The classical lower bound uses the analytic transform argument.
