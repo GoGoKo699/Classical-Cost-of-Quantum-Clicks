@@ -18,3 +18,8 @@
 - [Reading guide](learning/README.md) connects the entropy-production review to the result. Follow the [milestone map](learning/MILESTONES.md) for study.
 - [Earlier results](references/RELATED_WORK.md) and [bibliography](references/references.bib) distinguish the monitoring input, flow inequality, spectral results and simulation problem.
 - [Reproduction guide](verification/README.md) describes [the numerical checks](verification/verify.py). Use the proofs for asymptotic claims and the checks for the stated finite calculations.
+
+## When a digital clock hides the entropy cost
+
+- [Argument and assumptions](science/clock-bins.md) — For a clock that rounds each gap down to multiples of c/B, the threshold for a quadratic simulation cost depends on whether c is commensurate with a cycle. Half-period bins can erase the entire leading cost.
+- [Finite example](verification/check_clock_bins.py) — Tests one finite B and four phases, excluding the threshold equality assertion. The classical lower bound uses the analytic transform argument.

@@ -55,3 +55,9 @@ The [first eleven milestones](MILESTONES.md#background-and-preliminaries) assemb
 First, [conditional transforms](../science/bound.md) control the change in the gap spectrum through the hidden current and traffic. Resolving the fringes forces entropy per click to grow quadratically with frequency. A [bidirectional ring](../science/ring.md) supplies the matching order at fixed positive error below threshold and even at zero error for fixed imperfect detection. At perfect detection, exact matching fails because the ideal gap density has isolated zeros at positive times.
 
 Second, the [equilibrium approximation](../science/threshold.md) gains just enough accuracy from a rare fast component to reach the threshold itself. Allowing a hidden direction to reverse also changes the conclusion, as the [two-layer example](../science/reversal.md#a-hidden-direction-changes-the-answer) shows. The [research references](../references/RELATED_WORK.md) identify the prior ingredients and distinguish them from these arguments.
+
+## When a digital clock hides the entropy cost
+
+Why is a half-period bin special? Integrate a cosine over one bin before taking its absolute value. Compare the answer with averaging its absolute value first.
+
+[Starting result](../science/bound.md) · [Solution](../science/clock-bins.md) · [Finite example](../verification/check_clock_bins.py)

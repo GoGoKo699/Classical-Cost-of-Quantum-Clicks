@@ -64,6 +64,12 @@ python verification/verify.py
 
 The [verification guide](verification/README.md) describes the tests, numerical tolerances and limits of the evidence.
 
+## When a digital clock hides the entropy cost
+
+For a clock that rounds each gap down to multiples of c/B, the threshold for a quadratic simulation cost depends on whether c is commensurate with a cycle. Half-period bins can erase the entire leading cost.
+
+[Proof and scope](science/clock-bins.md) · [Reproduce the calculation](verification/README.md#clock-bins)
+
 ## Purpose and contact
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).

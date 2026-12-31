@@ -116,3 +116,7 @@ S\ge\frac12\left[
 ```
 
 At $`B=64,\ \eta=1/2,\ m=1`$ the numerical score is about 0.242318. At gap error 0.05 this gives about **7.21 nats per click**. The [checks](../verification/README.md) compare two evaluations of the score. This is a population inequality. A finite-sample confidence statement for a single correlated record would require additional sampling assumptions.
+
+## When a digital clock hides the entropy cost
+
+For a clock that rounds each gap down to multiples of c/B, the threshold for a quadratic simulation cost depends on whether c is commensurate with a cycle. Half-period bins can erase the entire leading cost. See the [derivation and assumptions](clock-bins.md).
