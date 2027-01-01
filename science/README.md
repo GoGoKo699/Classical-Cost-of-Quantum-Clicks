@@ -4,6 +4,12 @@
 
 A list of time stamps from a monitored qubit has no visible arrow of time. Does it admit an equilibrium explanation? The answer depends on how closely one insists on matching the oscillations in the time between successive clicks.
 
+## How much timing information does equilibrium miss?
+
+With rare detections, the best low-dissipation model loses a sharp amount of log likelihood per registered gap, giving a crossover at inverse efficiency for independent gaps.
+
+[Read the argument](information-per-gap.md) · [Check the example](../verification/check_information_per_gap.py)
+
 ## Experiment and comparison
 
 Take the [stationary qubit](qubit.md) with projector jump $`\sqrt 2\,|0\rangle\langle0|`$, Hamiltonian $`\sqrt{1+B^2}\,X/2`$ and independent detection efficiency $`0\lt\eta\le 1`$. The ideal-detector gap frequency $`B`$ is measured relative to the ideal stationary event rate. Increasing it increases the required drive and the timing resolution needed to resolve one period.

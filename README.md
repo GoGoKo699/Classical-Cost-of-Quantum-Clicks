@@ -4,6 +4,14 @@
 
 Yes. A continuously monitored qubit produces exactly such a record. Even an equilibrium model can reproduce the mean and variance of its waiting times. Reproducing the fine oscillations in the **distribution** of those times can cost arbitrarily much entropy per click.
 
+## How much timing information does equilibrium miss?
+
+With rare detections, the best low-dissipation model loses a sharp amount of log likelihood per registered gap, giving a crossover at inverse efficiency for independent gaps.
+
+[Read the argument](science/information-per-gap.md) · [Check the example](verification/check_information_per_gap.py)
+
+Run `python3 verification/check_information_per_gap.py` from the repository root.
+
 ## What changes when clicks become rare?
 
 Let the ideal oscillation frequency $`B`$ grow and the detector efficiency $`\eta`$ fall. For any power-law decrease, the minimum entropy production per registered click for **exact classical simulation** scales as $`\Theta(\eta B^2)`$.

@@ -23,3 +23,6 @@
 
 - [Argument and assumptions](science/clock-bins.md) — For a clock that rounds each gap down to multiples of c/B, the threshold for a quadratic simulation cost depends on whether c is commensurate with a cycle. Half-period bins can erase the entire leading cost.
 - [Finite example](verification/check_clock_bins.py) — Tests one finite B and four phases, excluding the threshold equality assertion. The classical lower bound uses the analytic transform argument.
+
+With rare detections, the best low-dissipation model loses a sharp amount of log likelihood per registered gap, giving a crossover at inverse efficiency for independent gaps.
+https://github.com/GoGoKo699/Classical-Cost-of-Quantum-Clicks/blob/main/science/information-per-gap.md
